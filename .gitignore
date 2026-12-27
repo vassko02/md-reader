@@ -1,0 +1,15 @@
+bin/
+obj/
+node_modules/
+ui/dist/
+dist/
+TestResults/
+*.user
+*.tmp
+dist.new/
+dist.old/
+.vs/
+.vscode/
+*.log
+.env*
+*.pdb

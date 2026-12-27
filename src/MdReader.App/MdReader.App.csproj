@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AssemblyName>MdReader</AssemblyName>
+    <RootNamespace>MdReader</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>MD Reader</Product>
+    <ApplicationIcon>..\..\assets\md-reader.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MdReader.Core\MdReader.Core.csproj" />
+    <Resource Include="..\..\assets\md-reader.ico" Link="md-reader.ico" />
+    <Content Include="..\..\ui\dist\**\*" Link="web\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4443.33" />
+  </ItemGroup>
+  <Target Name="RequireWebAssets" BeforeTargets="BeforeBuild" Condition="!Exists('..\..\ui\dist\app.js')">
+    <Error Text="The web UI is not built. Run 'npm ci' and 'npm run build' in the ui folder, or use build.ps1." />
+  </Target>
+</Project>

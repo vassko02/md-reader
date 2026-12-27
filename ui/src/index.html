@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src https://doc.mdreader.example data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>MD Reader</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-view="split">
+  <header class="toolbar" role="toolbar" aria-label="Toolbar">
+    <div class="group" role="group" aria-label="File">
+      <button type="button" data-command="new" title="New (Ctrl+N)">New</button>
+      <button type="button" data-command="open" title="Open (Ctrl+O)">Open</button>
+      <button type="button" data-command="save" title="Save (Ctrl+S)">Save</button>
+      <button type="button" data-command="saveAs" title="Save As (Ctrl+Shift+S)">Save As</button>
+    </div>
+    <div class="group" role="group" aria-label="Formatting">
+      <button type="button" data-format="bold" title="Bold (Ctrl+B)" aria-label="Bold"><b>B</b></button>
+      <button type="button" data-format="italic" title="Italic (Ctrl+I)" aria-label="Italic"><i>I</i></button>
+      <button type="button" data-format="strike" title="Strikethrough" aria-label="Strikethrough"><s>S</s></button>
+      <button type="button" data-format="code" title="Code" aria-label="Code">&lt;/&gt;</button>
+      <button type="button" data-format="link" title="Link (Ctrl+K)">Link</button>
+      <button type="button" data-format="image" title="Image">Image</button>
+      <button type="button" data-format="h1" title="Heading 1">H1</button>
+      <button type="button" data-format="h2" title="Heading 2">H2</button>
+      <button type="button" data-format="h3" title="Heading 3">H3</button>
+      <button type="button" data-format="paragraph" title="Plain paragraph" aria-label="Plain paragraph">¶</button>
+      <button type="button" data-format="bullet" title="Bulleted list">• List</button>
+      <button type="button" data-format="ordered" title="Numbered list">1. List</button>
+      <button type="button" data-format="task" title="Task list">☐ Task</button>
+      <button type="button" data-format="quote" title="Quote">Quote</button>
+      <button type="button" data-format="codeblock" title="Code block">Code block</button>
+      <button type="button" data-format="table" title="Table">Table</button>
+      <button type="button" data-format="hr" title="Horizontal rule">Rule</button>
+    </div>
+    <div class="group views" role="group" aria-label="View">
+      <button type="button" data-view-button="raw" title="Source (Ctrl+1)">Raw</button>
+      <button type="button" data-view-button="split" title="Split (Ctrl+2)">Split</button>
+      <button type="button" data-view-button="preview" title="Preview (Ctrl+3)">Preview</button>
+    </div>
+  </header>
+  <main>
+    <section id="raw" aria-label="Source"></section>
+    <div id="splitter" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Divider between the source and the preview" aria-valuemin="15" aria-valuemax="85" aria-valuenow="50"></div>
+    <section id="preview" aria-label="Preview">
+      <article id="preview-content" class="document"></article>
+    </section>
+  </main>
+  <footer>
+    <span id="status-file"></span>
+    <span id="status-state" role="status"></span>
+    <span id="status-format"></span>
+    <span id="status-cursor"></span>
+  </footer>
+  <div id="notice" role="alert" hidden></div>
+  <dialog id="link-dialog" aria-labelledby="link-title">
+    <form method="dialog">
+      <h2 id="link-title">Link</h2>
+      <label>Address or relative path <input type="text" autocomplete="off" required></label>
+      <div class="actions">
+        <button value="ok">Insert</button>
+        <button value="cancel" formnovalidate>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
